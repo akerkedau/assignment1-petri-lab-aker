@@ -1,0 +1,67 @@
+digraph UML {
+    rankdir=LR;
+    node [shape=plaintext, fontname="DejaVu Sans Mono", fontsize=12];
+    edge [fontname="DejaVu Sans", fontsize=11];
+
+    PetriDish [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF">
+  <TR><TD BGCOLOR="#DCE8F5" BORDER="1" SIDES="B"><B>PetriDish</B></TD></TR>
+  <TR><TD ALIGN="LEFT" BALIGN="LEFT" BORDER="1" SIDES="B">
+- label: String {final}<BR/>
+- slots: Microbe[] {final}<BR/>
+- count: int<BR/>
+- tickNumber: int
+  </TD></TR>
+  <TR><TD ALIGN="LEFT" BALIGN="LEFT">
++ PetriDish(label: String, capacity: int)<BR/>
++ getLabel(): String<BR/>
++ getCount(): int<BR/>
++ getTickNumber(): int<BR/>
++ getCapacity(): int<BR/>
++ add(m: Microbe): boolean<BR/>
++ get(index: int): Microbe<BR/>
++ feedAll(portion: int): void<BR/>
++ tick(): int<BR/>
++ countAlive(): int<BR/>
++ strongest(): Microbe<BR/>
++ averageEnergy(): double<BR/>
++ removeDead(): int<BR/>
++ printReport(): void<BR/>
++ toString(): String
+  </TD></TR>
+</TABLE>>];
+
+    Microbe [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF">
+  <TR><TD BGCOLOR="#DFF0DF" BORDER="1" SIDES="B"><B>Microbe</B></TD></TR>
+  <TR><TD ALIGN="LEFT" BALIGN="LEFT" BORDER="1" SIDES="B">
+- name: String<BR/>
+- species: String {final}<BR/>
+- energy: int<BR/>
+- size: double<BR/>
+- generation: int<BR/>
+- alive: boolean
+  </TD></TR>
+  <TR><TD ALIGN="LEFT" BALIGN="LEFT">
++ Microbe(name: String, species: String, energy: int, size: double)<BR/>
++ Microbe(name: String, species: String)<BR/>
++ getName(): String<BR/>
++ getSpecies(): String<BR/>
++ getEnergy(): int<BR/>
++ getSize(): double<BR/>
++ getGeneration(): int<BR/>
++ isAlive(): boolean<BR/>
++ setName(name: String): boolean<BR/>
++ setSize(size: double): boolean<BR/>
++ eat(food: int): boolean<BR/>
++ metabolism(): int<BR/>
++ live(): void<BR/>
++ canDivide(): boolean<BR/>
++ divide(): Microbe<BR/>
++ toString(): String
+  </TD></TR>
+</TABLE>>];
+
+    PetriDish -> Microbe [arrowtail=odiamond, dir=back, arrowhead=none,
+                          minlen=3, label="1        holds        0..*"];
+}
